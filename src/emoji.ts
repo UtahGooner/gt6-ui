@@ -3,6 +3,7 @@ import {EmojiList, Emoji} from "./types";
 export const emojiList:EmojiList = {
     11: '11.gif',
     artist: 'artist.gif',
+    atrox: 'atrox.gif',
     bang: 'bang.gif',
     bang2: 'guitar.gif',
     beatnik: 'beatnik.gif',
@@ -62,6 +63,7 @@ export const emojiList:EmojiList = {
     santa: 'santa.gif',
     sax: 'sax.gif',
     uhh: 'uhh.gif',
+    wacko: 'wacko.gif',
     watcher: 'watcher.gif',
     wave: 'wavey.gif',
     woohoo: 'woohoo.gif',

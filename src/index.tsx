@@ -1,7 +1,7 @@
 import React from 'react';
-import { createRoot } from 'react-dom/client';
-import GutenTag from "./components/GutenTag";
+import {createRoot} from 'react-dom/client';
 import {GT6Params} from "./types";
+import App from "./components/App";
 
 declare global {
     interface Window {
@@ -19,7 +19,7 @@ try {
     if (dataElement && !window.gt6Params.user && !!dataElement.dataset.gt6UserName) {
         window.gt6Params.user = JSON.parse(dataElement.dataset.gt6UserName);
     }
-} catch(err:unknown) {
+} catch (err: unknown) {
 }
 const root = createRoot(document.getElementById('gt6-app')!);
-root.render(<GutenTag />);
+root.render(<App/>);

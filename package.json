@@ -18,9 +18,11 @@
     "debug": "^4.1.1",
     "dotenv": "^16.0.0",
     "node-emoji": "^2.1.3",
+    "parse-url": "^9.2.0",
     "pug": "^3.0.0",
     "react": "^18.1.0",
     "react-dom": "^18.1.0",
+    "react-textarea-autosize": "^8.5.4",
     "react-use-websocket": "^4.0.0",
     "validator": "^13.1.1",
     "x-frame-options": "^1.0.0"
@@ -45,7 +47,7 @@
     "express": "^4.18.1",
     "http-proxy": "^1.18.1",
     "sass": "^1.35.1",
-    "sass-loader": "^14.2.1",
+    "sass-loader": "^16.0.2",
     "style-loader": "^4.0.0",
     "terser-webpack-plugin": "^5.2.4",
     "ts-loader": "^9.3.0",
@@ -56,6 +58,6 @@
     "webpack-cli": "^5.0.1",
     "webpack-dev-server": "^5.0.4",
     "webpack-manifest-plugin": "^5.0.0",
-    "webpack-merge": "^5.4.0"
+    "webpack-merge": "^6.0.1"
   }
 }

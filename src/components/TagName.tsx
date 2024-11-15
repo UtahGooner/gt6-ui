@@ -1,6 +1,7 @@
 import isEmail from "validator/lib/isEmail";
 import isURL from "validator/lib/isURL";
 import React from "react";
+import parseUrl from "parse-url";
 
 
 const TagName = ({url = '', tagName = ''}: {
@@ -12,7 +13,10 @@ const TagName = ({url = '', tagName = ''}: {
         return (<a href={`mailto:${url}`} target="_blank">{tagName}</a>);
     }
     if (isURL(url)) {
-        return (<a href={url} target="_blank">{tagName}</a>);
+        try {
+            parseUrl(url);
+            return (<a href={url} target="_blank">{tagName}</a>);
+        } catch(err:unknown) {}
     }
     return (<span>{tagName}</span>);
 };

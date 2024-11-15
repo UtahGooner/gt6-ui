@@ -1,3 +1,5 @@
+import {SendJsonMessage} from "react-use-websocket/dist/lib/types";
+
 export interface Chat {
     id: number;
     username: string;
@@ -27,4 +29,20 @@ export interface GT6Params {
 export interface WSJsonMessage {
     pong?: boolean|number;
     list?: Chat[];
+}
+
+export interface ChatListContextProps {
+    readonly chatList: Chat[];
+    readonly setChatList: (value: Chat[]) => void;
+    readonly emojis: EmojiList;
+    readonly setEmojis: (emojiList: EmojiList) => void;
+}
+
+export interface ChatEntry extends Pick<Chat, 'tagname'|'url'|'chattext'> {
+    userName: string;
+}
+
+export interface ChatEntryContextProps {
+    readonly chatEntry: ChatEntry;
+    readonly setChatEntry: (formProps: ChatEntry) => void;
 }

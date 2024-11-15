@@ -2,14 +2,12 @@ import React from "react";
 import EmojifiedText from './EmojifiedText';
 import TagName from "./TagName";
 import {Chat} from "../types";
+import InvalidURL from "./InvalidURL";
 
-interface ChatLineProps extends Partial<Chat> {
-    tagname: string,
-    url: string,
-    chattext: string,
-}
-const ChatLine = ({createdAt, url, tagname, chattext}:ChatLineProps) => {
-    const timestamp = new Date(createdAt || Date.now()).toLocaleString();
+type ChatLineProps = Pick<Chat, 'tagname'|'chattext'|'url'> & Pick<Partial<Chat>, 'createdAt'|'updatedAt'|'deletedAt'>;
+
+const ChatLine = ({tagname, chattext, url, createdAt, updatedAt, deletedAt}:ChatLineProps) => {
+    const timestamp = new Date(deletedAt ?? updatedAt ?? createdAt ?? Date.now()).toLocaleString();
     return (
         <div className="chat">
             <div className="chat-header">
@@ -19,6 +17,7 @@ const ChatLine = ({createdAt, url, tagname, chattext}:ChatLineProps) => {
                 <div className="chat-timestamp">{timestamp}</div>
             </div>
             <div className="chat-text">
+                <InvalidURL url={url} />
                 <EmojifiedText chatText={chattext}/>
             </div>
         </div>
