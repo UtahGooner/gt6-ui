@@ -17,6 +17,7 @@
     "compression": "^1.7.4",
     "debug": "^4.1.1",
     "dotenv": "^16.0.0",
+    "emojilib": "^4.0.0",
     "node-emoji": "^2.1.3",
     "pug": "^3.0.0",
     "react": "^18.1.0",
@@ -28,7 +29,6 @@
   "devDependencies": {
     "@babel/cli": "^7.10.1",
     "@babel/core": "^7.10.2",
-    "@babel/plugin-proposal-class-properties": "^7.10.1",
     "@babel/plugin-transform-async-to-generator": "^7.10.1",
     "@babel/plugin-transform-regenerator": "^7.10.1",
     "@babel/preset-env": "^7.10.2",
@@ -56,6 +56,6 @@
     "webpack-cli": "^5.0.1",
     "webpack-dev-server": "^5.0.4",
     "webpack-manifest-plugin": "^5.0.0",
-    "webpack-merge": "^5.4.0"
+    "webpack-merge": "^6.0.1"
   }
 }

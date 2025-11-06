@@ -4,7 +4,7 @@ import {emojiList} from '../emoji';
 import EmojiImage from "./EmojiImage";
 
 // copied from 'node-emoji', emojify with modifications for react rendering
-const emojiNameRegex = /:([a-zA-Z0-9_\-+]+):/g;
+const emojiNameRegex = /:([\w\-+]+):/g;
 
 const EmojifiedText = ({chatText}:{
     chatText: string,
@@ -12,6 +12,8 @@ const EmojifiedText = ({chatText}:{
     if (!chatText) {
         return null;
     }
+
+
 
     return (
         <>

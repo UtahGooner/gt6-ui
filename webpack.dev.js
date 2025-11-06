@@ -6,7 +6,7 @@ const localProxy = {
     target: {
         host: 'localhost',
         protocol: 'http:',
-        port: 8081
+        port: 3000
     },
     ignorePath: false,
     changeOrigin: true,
