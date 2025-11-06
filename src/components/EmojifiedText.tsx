@@ -1,4 +1,3 @@
-import React from 'react';
 import * as nodeEmoji from 'node-emoji';
 import {emojiList} from '../emoji';
 import EmojiImage from "./EmojiImage";

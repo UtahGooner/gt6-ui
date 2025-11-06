@@ -1,4 +1,4 @@
-import {EmojiList, Emoji} from "./types";
+import type {EmojiList, Emoji} from "./types";
 
 export const emojiList:EmojiList = {
     11: '11.gif',

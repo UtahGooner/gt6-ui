@@ -4,3 +4,4 @@
 /public/js/*
 /public/*/*.map
 .env
+/dist

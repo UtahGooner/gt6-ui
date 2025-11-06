@@ -1,34 +1,30 @@
-import React, {ChangeEvent, FormEvent, KeyboardEventHandler, useRef, useState} from 'react';
+import {type ChangeEvent, type FormEvent, type KeyboardEventHandler, useRef, useState} from 'react';
 import classNames from 'classnames';
 import SmileyHintList from "./SmileyHintList";
-import isEmail from "validator/lib/isEmail";
-import isURL from "validator/lib/isURL";
 import {emojiArray} from '../emoji'
-import {Emoji} from "../types";
+import type {Emoji, SubmitMessageProps} from "../types";
+import {isValidURL} from "./utils.ts";
 
 
-export const isValidURL = (url = '') => {
-    return url === '' || isEmail(url) || isURL(url);
-};
-
-
-const ChatForm = ({
-                                          chatName,
-                                          onChangeChatName,
-                                          url,
-                                          onChangeUrl,
-                                          chatText,
-                                          onChangeChatText,
-                                          onSubmit,
-                                      }:{
+export interface ChatFormProps {
     chatName: string,
     url: string,
     chatText: string,
     onChangeChatName: (chatName: string) => void,
     onChangeUrl: (chatName: string) => void,
     onChangeChatText: (chatName: string) => void,
-    onSubmit: () => void,
-}) => {
+    onSubmit: (arg: SubmitMessageProps) => void,
+}
+
+const ChatForm = ({
+                      chatName,
+                      onChangeChatName,
+                      url,
+                      onChangeUrl,
+                      chatText,
+                      onChangeChatText,
+                      onSubmit,
+                  }: ChatFormProps) => {
 
     const formRef = useRef<HTMLFormElement>(null);
     const nameRef = useRef<HTMLInputElement>(null)
@@ -49,31 +45,31 @@ const ChatForm = ({
 
     const submitHandler = (ev: FormEvent) => {
         ev.preventDefault();
-        onSubmit();
+        onSubmit({tagname: chatName, url, chattext: chatText});
     }
 
     const chatInputHandler: KeyboardEventHandler<HTMLTextAreaElement> = (ev) => {
         switch (ev.key) {
-        case 'Enter':
-            ev.preventDefault();
-            if (!chatName) {
-                nameRef.current?.focus();
+            case 'Enter':
+                ev.preventDefault();
+                if (!chatName) {
+                    nameRef.current?.focus();
+                    return;
+                }
+                if (!chatText) {
+                    return;
+                }
+                onSubmit({tagname: chatName, url, chattext: chatText});
                 return;
-            }
-            if (!chatText) {
+            case ':':
+                if (autoComplete) {
+                    setAutoComplete(false);
+                    return;
+                }
+                setStart(() => chatRef.current?.selectionStart || start);
+                setMatching(emojiArray);
+                setAutoComplete(true);
                 return;
-            }
-            onSubmit();
-            return;
-        case ':':
-            if (autoComplete) {
-                setAutoComplete(false);
-                return;
-            }
-            setStart(() => chatRef.current?.selectionStart || start);
-            setMatching(emojiArray);
-            setAutoComplete(true);
-            return;
         }
         if (autoComplete) {
             const selectionEnd = chatRef.current?.selectionEnd || 0;
@@ -122,6 +118,7 @@ const ChatForm = ({
             <textarea className="form-control form-control-sm mb-1" disabled={!chatName}
                       value={chatText}
                       ref={chatRef}
+                      rows={4}
                       placeholder="Got something to say?" required
                       onChange={chatChangeHandler}
                       onKeyUp={chatInputHandler}/>
@@ -129,8 +126,9 @@ const ChatForm = ({
                 <SmileyHintList matching={matching} onClick={onClickSmileyHint}/>
             )}
             <div className="d-grid gap-2">
-                <button className={classNames("btn btn-sm btn-outline-secondary btn-", {'visually-hidden': autoComplete})}
-                        type="submit">Submit
+                <button
+                    className={classNames("btn btn-sm btn-outline-secondary btn-", {'visually-hidden': autoComplete})}
+                    type="submit">Submit
                 </button>
             </div>
         </form>

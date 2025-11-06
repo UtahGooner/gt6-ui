@@ -1,5 +1,4 @@
-import React from "react";
-import {Emoji} from "../types";
+import type {Emoji} from "../types";
 import SmileyHint from "./SmileyHint";
 
 interface SmileyHintList {
@@ -7,7 +6,7 @@ interface SmileyHintList {
     onClick: (key: string) => void,
 }
 
-const SmileyHintList: React.FC<SmileyHintList> = ({matching, onClick}) => {
+export default function SmileyHintList({matching, onClick}:SmileyHintList) {
     return (
         <div className="smiley-hint-list">
             {matching.map(emoji => (
@@ -16,4 +15,4 @@ const SmileyHintList: React.FC<SmileyHintList> = ({matching, onClick}) => {
         </div>
     );
 }
-export default SmileyHintList;
+

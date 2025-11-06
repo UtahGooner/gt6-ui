@@ -1,7 +1,6 @@
-import React from 'react';
 import { createRoot } from 'react-dom/client';
 import GutenTag from "./components/GutenTag";
-import {GT6Params} from "./types";
+import type {GT6Params} from "./types";
 
 declare global {
     interface Window {
@@ -21,5 +20,6 @@ try {
     }
 } catch(err:unknown) {
 }
+
 const root = createRoot(document.getElementById('gt6-app')!);
 root.render(<GutenTag />);

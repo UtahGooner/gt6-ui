@@ -1,7 +1,4 @@
-import React from "react";
 import {emojiList} from "../emoji";
-
-
 
 const EmojiImage = ({name}:{
     name: string,

@@ -1,12 +1,11 @@
-import React, {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import useWebSocket from "react-use-websocket";
 import ChatList from "./ChatList";
 import Status from "./Status";
 import ChatForm from "./ChatForm";
-import {Chat, WSJsonMessage} from "../types";
+import type {Chat, SubmitMessageProps, WSJsonMessage} from "../types";
 
 const socketURL = 'wss://gutenprog.com/gt6/chat/';
-
 
 const SOCKET = {
     DEFAULT_RETRY: 250,
@@ -15,47 +14,59 @@ const SOCKET = {
     MAX_RECONNECT: 10 * 60 * 1000,
 };
 
-const GutenTag = () => {
-    const [intervalHandler, setIntervalHandler] = useState(0);
-    const [timerHandler, setTimerHandler] = useState(0);
-    const [shouldReconnect, setShouldReconnect] = useState(true);
-
+export default function GutenTag() {
+    const intervalRef = useRef(0);
+    const timerRef = useRef(0);
     const [connected, setConnected] = useState(false);
     const [chatList, setChatList] = useState<Chat[]>([]);
     const [heartbeat, setHeartbeat] = useState(false);
-
-    const [userName, setUserName] = useState(window.gt6Params?.user || 'guest');
     const [tagName, setTagName] = useState(window.gt6Params?.user || '');
     const [url, setUrl] = useState('');
     const [chatText, setChatText] = useState('');
 
-    const pingHandler = () => {
-        setHeartbeat(true);
-        setTimerHandler(() => window.setTimeout(() => sendJsonMessage({ping: 1}), 350));
+    const onSubmitMessage = (arg:SubmitMessageProps) => {
+        sendJsonMessage({message: {...arg, username: window.gt6Params?.user ?? 'guest'}})
+        setChatText('');
     }
 
-    const onOpen = (ev: WebSocketEventMap['open']) => {
+
+    useEffect(() => {
+        return () => {
+            window.clearInterval(intervalRef.current);
+            window.clearTimeout(timerRef.current);
+        }
+    }, []);
+
+    const pingHandler = () => {
+        setHeartbeat(true);
+        timerRef.current = window.setTimeout(() => sendJsonMessage({ping: 1}), 350);
+    }
+
+    const onOpen = (_: WebSocketEventMap['open']) => {
         sendJsonMessage({state: 'connected'});
         sendJsonMessage({sync: 1});
         setConnected(true);
-        setIntervalHandler(() => window.setInterval(pingHandler, SOCKET.PING_INTERVAL));
+        intervalRef.current = window.setInterval(pingHandler, SOCKET.PING_INTERVAL);
     }
-    const onClose = (ev: WebSocketEventMap['close']) => {
+    const onClose = (_: WebSocketEventMap['close']) => {
         setConnected(false);
-        window.clearInterval(intervalHandler);
+        window.clearInterval(intervalRef.current);
     }
 
-    const onMessage = (ev: WebSocketEventMap['message']) => {
+    const onMessage = (_: WebSocketEventMap['message']) => {
         // console.log('message', ev);
     }
-    const onError = (ev: WebSocketEventMap['error']) => console.log('error', ev);
 
-    const {sendJsonMessage, sendMessage, lastJsonMessage, readyState, getWebSocket,} = useWebSocket(socketURL, {
+    const onError = (ev: WebSocketEventMap['error']) => {
+        console.log('error', ev);
+    }
+
+    const {sendJsonMessage, lastJsonMessage} = useWebSocket(socketURL, {
         onOpen,
         onClose,
         onMessage,
         onError,
-        shouldReconnect: () => shouldReconnect,
+        shouldReconnect: () => true,
     });
 
     const jsonMessage = lastJsonMessage as WSJsonMessage;
@@ -72,24 +83,10 @@ const GutenTag = () => {
         }
     }, [lastJsonMessage]);
 
-    useEffect(() => {
-        return () => {
-            window.clearInterval(intervalHandler);
-            window.clearTimeout(timerHandler);
-        }
-    }, []);
-
-    const onSubmitMessage = () => {
-        sendJsonMessage({message: {tagname: tagName, url, chattext: chatText}})
-        setChatText('');
-    }
-
     return (
         <div>
-            <div className="chat-container">
-                <Status connected={connected} ping={heartbeat}/>
-                <ChatList list={chatList} tagName={tagName} url={url} chatText={chatText}/>
-            </div>
+            <Status connected={connected} ping={heartbeat}/>
+            <ChatList list={chatList} tagName={tagName} url={url} chatText={chatText}/>
             <div>
                 <ChatForm chatName={tagName} onChangeChatName={value => setTagName(value)}
                           url={url} onChangeUrl={value => setUrl(value)}
@@ -99,4 +96,3 @@ const GutenTag = () => {
         </div>
     )
 }
-export default GutenTag;

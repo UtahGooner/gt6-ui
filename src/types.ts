@@ -28,3 +28,6 @@ export interface WSJsonMessage {
     pong?: boolean|number;
     list?: Chat[];
 }
+
+export type SubmitMessageProps = Pick<Chat, 'url'|'tagname'|'chattext'>
+

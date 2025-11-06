@@ -1,6 +1,13 @@
-import React from 'react';
 import ChatLine from "./ChatLine";
-import {Chat} from "../types";
+import type {Chat} from "../types";
+import styled from "@emotion/styled";
+
+const ChatContainer = styled.div`
+    height: 380px;
+    overflow: auto;
+    margin-bottom: 3px;
+    border: 1px solid var(--dark-border-color);
+`
 
 const ChatList = ({list, tagName, url, chatText}:
                       {
@@ -10,14 +17,12 @@ const ChatList = ({list, tagName, url, chatText}:
                           chatText?: string,
                       }) => {
     return (
-        <>
+        <ChatContainer className="chat-container">
             {!!chatText && !!tagName && (
-                <div className="new-chat">
-                    <ChatLine tagname={tagName} url={url || ''} chattext={chatText}/>
-                </div>
+                <ChatLine tagname={tagName} url={url || ''} chattext={chatText} isNew={true}/>
             )}
             {list.map(chat => <ChatLine key={chat.id} {...chat}/>)}
-        </>
+        </ChatContainer>
     );
 
 

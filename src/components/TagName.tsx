@@ -1,6 +1,5 @@
 import isEmail from "validator/lib/isEmail";
 import isURL from "validator/lib/isURL";
-import React from "react";
 
 
 const TagName = ({url = '', tagName = ''}: {

@@ -1,5 +1,4 @@
-import React from "react";
-import {Emoji} from "../types";
+import type {Emoji} from "../types";
 import EmojiImage from "./EmojiImage";
 
 const SmileyHint = ({emoji, onClick}: {
